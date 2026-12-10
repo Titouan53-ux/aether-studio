@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space);
+  --color-ink: #050505;
+  --color-paper: #f4f4f5;
+  --color-electric: #3b82f6;
+  --color-neon: #8b5cf6;
+}
+
+html {
+  background: #050505;
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: #050505;
+  color: #f4f4f5;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #8b5cf6;
+  color: #050505;
+}
+
+:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 99px;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(5, 5, 5, 0.62) 100%);
+}
+
+#site-nav {
+  border-color: transparent;
+  background: transparent;
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    backdrop-filter 0.45s ease;
+}
+
+#site-nav.is-solid {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(5, 5, 5, 0.55);
+  backdrop-filter: blur(18px);
+}
+
+.cta-link {
+  background-image: linear-gradient(
+    100deg,
+    #f4f4f5 0%,
+    #f4f4f5 42%,
+    #c4b5fd 47%,
+    #8b5cf6 50%,
+    #3b82f6 53%,
+    #f4f4f5 58%,
+    #f4f4f5 100%
+  );
+  background-size: 320% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-link:hover,
+.cta-link:focus-visible {
+  background-position: 50% 50%;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-line {
+    animation: none;
+    transform: translateY(0);
+  }
+}
